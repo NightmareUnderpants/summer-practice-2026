@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "name": "Интерактивная панель зала A",
+  "theme": "nocturne",
+  "grid": {
+    "cols": 24,
+    "rows": 14
+  },
+  "dataSources": [
+    {
+      "id": "live",
+      "type": "websocket",
+      "url": "/live",
+      "topics": ["visitors", "engagement", "temperature", "noise", "energy", "queue", "devices", "network"]
+    }
+  ],
+  "widgets": [
+    { "id": "hero", "type": "text", "x": 0, "y": 0, "w": 8, "h": 2, "z": 0, "props": { "title": "Тихоокеанская техно-выставка", "body": "Операционная панель зала A в реальном времени", "tone": "teal" }, "data": { "source": "live", "topic": "visitors" } },
+    { "id": "status-main", "type": "status", "x": 8, "y": 0, "w": 4, "h": 2, "z": 1, "props": { "label": "Главный экран", "status": "online", "detail": "Рендерер активен" }, "data": { "source": "live", "topic": "network" } },
+    { "id": "m-visitors", "type": "metric", "x": 12, "y": 0, "w": 3, "h": 2, "z": 2, "props": { "label": "Посетители", "value": 1468, "unit": "", "trend": "+12%", "tone": "teal" }, "data": { "source": "live", "topic": "visitors" } },
+    { "id": "m-engage", "type": "metric", "x": 15, "y": 0, "w": 3, "h": 2, "z": 3, "props": { "label": "Вовлеч.", "value": 78, "unit": "%", "trend": "+4%", "tone": "rose" }, "data": { "source": "live", "topic": "engagement" } },
+    { "id": "m-energy", "type": "metric", "x": 18, "y": 0, "w": 3, "h": 2, "z": 4, "props": { "label": "Энергия", "value": 18.4, "unit": "кВт", "trend": "-3%", "tone": "green" }, "data": { "source": "live", "topic": "energy" } },
+    { "id": "m-queue", "type": "metric", "x": 21, "y": 0, "w": 3, "h": 2, "z": 5, "props": { "label": "Очередь", "value": 6, "unit": "мин", "trend": "стаб.", "tone": "blue" }, "data": { "source": "live", "topic": "queue" } },
+    { "id": "chart-traffic", "type": "chart", "x": 0, "y": 2, "w": 8, "h": 5, "z": 6, "props": { "title": "Посетители по минутам", "series": [21, 29, 35, 48, 52, 61, 58, 72, 80, 86, 92, 88], "tone": "teal" }, "data": { "source": "live", "topic": "visitors" } },
+    { "id": "video-entry", "type": "video", "x": 8, "y": 2, "w": 8, "h": 5, "z": 7, "props": { "title": "Поток у входа", "status": "Live", "zone": "Вход 2", "src": "" }, "data": { "source": "live", "topic": "devices" } },
+    { "id": "chart-engage", "type": "chart", "x": 16, "y": 2, "w": 8, "h": 5, "z": 8, "props": { "title": "Глубина взаимодействия", "series": [42, 44, 51, 53, 60, 58, 68, 72, 76, 74, 82, 86], "tone": "rose" }, "data": { "source": "live", "topic": "engagement" } },
+    { "id": "g-engage", "type": "gauge", "x": 0, "y": 7, "w": 4, "h": 4, "z": 9, "props": { "label": "Вовлеченность", "min": 0, "max": 100, "value": 76, "unit": "%", "tone": "green" }, "data": { "source": "live", "topic": "engagement" } },
+    { "id": "g-temp", "type": "gauge", "x": 4, "y": 7, "w": 4, "h": 4, "z": 10, "props": { "label": "Комфорт", "min": 15, "max": 32, "value": 22, "unit": "C", "tone": "amber" }, "data": { "source": "live", "topic": "temperature" } },
+    { "id": "m-noise", "type": "metric", "x": 8, "y": 7, "w": 4, "h": 2, "z": 11, "props": { "label": "Шум", "value": 64, "unit": "дБ", "trend": "+1 дБ", "tone": "violet" }, "data": { "source": "live", "topic": "noise" } },
+    { "id": "status-audio", "type": "status", "x": 12, "y": 7, "w": 4, "h": 2, "z": 12, "props": { "label": "Аудио", "status": "online", "detail": "4 зоны синхронизированы" }, "data": { "source": "live", "topic": "devices" } },
+    { "id": "m-temp", "type": "metric", "x": 16, "y": 7, "w": 4, "h": 2, "z": 13, "props": { "label": "Темп.", "value": 22.4, "unit": "C", "trend": "норма", "tone": "amber" }, "data": { "source": "live", "topic": "temperature" } },
+    { "id": "status-net", "type": "status", "x": 20, "y": 7, "w": 4, "h": 2, "z": 14, "props": { "label": "Сеть", "status": "online", "detail": "Задержка 18 мс" }, "data": { "source": "live", "topic": "network" } },
+    { "id": "note-curator", "type": "text", "x": 8, "y": 9, "w": 8, "h": 2, "z": 15, "props": { "title": "Следующий доклад 18:30", "body": "Сцена робототехники, восточный экран", "tone": "amber" }, "data": { "source": "live", "topic": "visitors" } },
+    { "id": "m-devices", "type": "metric", "x": 16, "y": 9, "w": 4, "h": 2, "z": 16, "props": { "label": "Устройства", "value": 42, "unit": "", "trend": "все подключены", "tone": "blue" }, "data": { "source": "live", "topic": "devices" } },
+    { "id": "status-light", "type": "status", "x": 20, "y": 9, "w": 4, "h": 2, "z": 17, "props": { "label": "Свет", "status": "warning", "detail": "Зона C нагревается" }, "data": { "source": "live", "topic": "temperature" } },
+    { "id": "sponsor", "type": "text", "x": 0, "y": 11, "w": 6, "h": 3, "z": 18, "props": { "title": "Демо партнера", "body": "Сканируйте бейджи у западной стойки", "tone": "violet" }, "data": { "source": "live", "topic": "queue" } },
+    { "id": "chart-energy", "type": "chart", "x": 6, "y": 11, "w": 6, "h": 3, "z": 19, "props": { "title": "Кривая энергии", "series": [18, 19, 18, 21, 20, 18, 17, 18], "tone": "green" }, "data": { "source": "live", "topic": "energy" } },
+    { "id": "m-latency", "type": "metric", "x": 12, "y": 11, "w": 3, "h": 3, "z": 20, "props": { "label": "Задержка", "value": 18, "unit": "мс", "trend": "хорошо", "tone": "blue" }, "data": { "source": "live", "topic": "network" } },
+    { "id": "m-sessions", "type": "metric", "x": 15, "y": 11, "w": 3, "h": 3, "z": 21, "props": { "label": "Сессии", "value": 312, "unit": "", "trend": "+19", "tone": "teal" }, "data": { "source": "live", "topic": "visitors" } },
+    { "id": "status-kiosk", "type": "status", "x": 18, "y": 11, "w": 3, "h": 3, "z": 22, "props": { "label": "Киоск", "status": "online", "detail": "Готов" }, "data": { "source": "live", "topic": "devices" } },
+    { "id": "m-score", "type": "metric", "x": 21, "y": 11, "w": 3, "h": 3, "z": 23, "props": { "label": "NPS", "value": 91, "unit": "", "trend": "+2", "tone": "rose" }, "data": { "source": "live", "topic": "engagement" } }
+  ]
+}

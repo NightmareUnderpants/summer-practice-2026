@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "name": "Summer Game Fest: Elden Ring showcase",
+  "theme": "nocturne",
+  "grid": {
+    "cols": 24,
+    "rows": 14
+  },
+  "dataSources": [
+    {
+      "id": "live",
+      "type": "websocket",
+      "url": "/live",
+      "topics": ["visitors", "engagement", "temperature", "noise", "energy", "queue", "devices", "network"]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "sgf-title",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "w": 8,
+      "h": 2,
+      "z": 0,
+      "props": {
+        "title": "Elden Ring Gameplay Premiere",
+        "body": "Summer Game Fest main stage: live gameplay capture, boss reveal, audience pulse and demo queue control.",
+        "tone": "amber"
+      },
+      "data": {
+        "source": "live",
+        "topic": "engagement"
+      }
+    },
+    {
+      "id": "sgf-feed-status",
+      "type": "status",
+      "x": 8,
+      "y": 0,
+      "w": 4,
+      "h": 2,
+      "z": 1,
+      "props": {
+        "label": "Main feed",
+        "status": "online",
+        "detail": "4K capture clean, backup route ready"
+      },
+      "data": {
+        "source": "live",
+        "topic": "network"
+      }
+    },
+    {
+      "id": "sgf-viewers",
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "w": 4,
+      "h": 2,
+      "z": 2,
+      "props": {
+        "label": "Live viewers",
+        "value": 1840000,
+        "unit": "",
+        "trend": "+18% after teaser",
+        "tone": "green"
+      },
+      "data": {
+        "source": "live",
+        "topic": "visitors"
+      }
+    },
+    {
+      "id": "sgf-hype",
+      "type": "gauge",
+      "x": 16,
+      "y": 0,
+      "w": 4,
+      "h": 2,
+      "z": 3,
+      "props": {
+        "label": "Hype",
+        "min": 0,
+        "max": 100,
+        "value": 92,
+        "unit": "%",
+        "tone": "rose"
+      },
+      "data": {
+        "source": "live",
+        "topic": "engagement"
+      }
+    },
+    {
+      "id": "sgf-queue",
+      "type": "metric",
+      "x": 20,
+      "y": 0,
+      "w": 4,
+      "h": 2,
+      "z": 4,
+      "props": {
+        "label": "Demo queue",
+        "value": 14,
+        "unit": "min",
+        "trend": "lane B open",
+        "tone": "blue"
+      },
+      "data": {
+        "source": "live",
+        "topic": "queue"
+      }
+    },
+    {
+      "id": "sgf-rundown",
+      "type": "text",
+      "x": 0,
+      "y": 2,
+      "w": 5,
+      "h": 3,
+      "z": 5,
+      "props": {
+        "title": "Run of show",
+        "body": "00:30 fog gate. 02:10 mounted traversal. 03:40 co-op revive. 05:00 release-window card.",
+        "tone": "violet"
+      },
+      "data": {
+        "source": "live",
+        "topic": "devices"
+      }
+    },
+    {
+      "id": "sgf-video",
+      "type": "video",
+      "x": 5,
+      "y": 2,
+      "w": 14,
+      "h": 8,
+      "z": 6,
+      "props": {
+        "title": "Gameplay capture - stage station A",
+        "status": "Live",
+        "zone": "Elden Ring hands-on build",
+        "src": "/assets/demo.mp4"
+      },
+      "data": {
+        "source": "live",
+        "topic": "devices"
+      }
+    },
+    {
+      "id": "sgf-stage-chat",
+      "type": "chat",
+      "x": 19,
+      "y": 2,
+      "w": 5,
+      "h": 8,
+      "z": 7,
+      "props": {
+        "title": "Stage comms",
+        "channel": "#elden-ring-live",
+        "messages": "Producer: Gameplay feed is clean. Hold lower-third until boss intro.\nDirector: Camera 2, take audience reaction after the fog gate.\nCapture Lead: Station A is stable. Input overlay ready.\nHost: Tease the new region before the health bar appears.\nSocial: #SummerGameFest and #EldenRing are both trending.\nAudio: Boss sting armed. Crowd mics down by 3 dB.\nFloor Lead: Hands-on line is 14 minutes. Move badge holders to lane B.\nModerator: Confirm this is live gameplay captured on stage.\nProducer: After phase two, cut to QR for demo reservations.",
+        "tone": "rose"
+      },
+      "data": {
+        "source": "live",
+        "topic": "engagement"
+      }
+    },
+    {
+      "id": "sgf-boss-chart",
+      "type": "chart",
+      "x": 0,
+      "y": 5,
+      "w": 5,
+      "h": 3,
+      "z": 8,
+      "props": {
+        "title": "Boss reveal intensity",
+        "series": [31, 38, 46, 52, 61, 74, 83, 90, 87, 94, 96, 92],
+        "tone": "rose"
+      },
+      "data": {
+        "source": "live",
+        "topic": "engagement"
+      }
+    },
+    {
+      "id": "sgf-demo-kits",
+      "type": "status",
+      "x": 0,
+      "y": 8,
+      "w": 5,
+      "h": 2,
+      "z": 9,
+      "props": {
+        "label": "Demo stations",
+        "status": "online",
+        "detail": "12 kits online, press capture reserved"
+      },
+      "data": {
+        "source": "live",
+        "topic": "devices"
+      }
+    },
+    {
+      "id": "sgf-social",
+      "type": "chart",
+      "x": 0,
+      "y": 10,
+      "w": 8,
+      "h": 4,
+      "z": 10,
+      "props": {
+        "title": "Social pulse",
+        "series": [44, 47, 51, 59, 66, 74, 82, 91, 97, 93, 98, 95],
+        "tone": "amber"
+      },
+      "data": {
+        "source": "live",
+        "topic": "engagement"
+      }
+    },
+    {
+      "id": "sgf-noise",
+      "type": "metric",
+      "x": 8,
+      "y": 10,
+      "w": 4,
+      "h": 2,
+      "z": 11,
+      "props": {
+        "label": "Crowd noise",
+        "value": 81,
+        "unit": "dB",
+        "trend": "+9 dB at boss reveal",
+        "tone": "amber"
+      },
+      "data": {
+        "source": "live",
+        "topic": "noise"
+      }
+    },
+    {
+      "id": "sgf-comfort",
+      "type": "gauge",
+      "x": 12,
+      "y": 10,
+      "w": 4,
+      "h": 2,
+      "z": 12,
+      "props": {
+        "label": "Hall comfort",
+        "min": 15,
+        "max": 32,
+        "value": 23,
+        "unit": "C",
+        "tone": "green"
+      },
+      "data": {
+        "source": "live",
+        "topic": "temperature"
+      }
+    },
+    {
+      "id": "sgf-public-copy",
+      "type": "text",
+      "x": 16,
+      "y": 10,
+      "w": 8,
+      "h": 4,
+      "z": 13,
+      "props": {
+        "title": "After the reveal",
+        "body": "Scan the QR near booth B7 to reserve a hands-on Elden Ring slot. Press capture starts after the main-stage segment.",
+        "tone": "teal"
+      },
+      "data": {
+        "source": "live",
+        "topic": "visitors"
+      }
+    },
+    {
+      "id": "sgf-energy",
+      "type": "metric",
+      "x": 8,
+      "y": 12,
+      "w": 4,
+      "h": 2,
+      "z": 14,
+      "props": {
+        "label": "Stage power",
+        "value": 18.4,
+        "unit": "kW",
+        "trend": "stable",
+        "tone": "violet"
+      },
+      "data": {
+        "source": "live",
+        "topic": "energy"
+      }
+    },
+    {
+      "id": "sgf-network-latency",
+      "type": "metric",
+      "x": 12,
+      "y": 12,
+      "w": 4,
+      "h": 2,
+      "z": 15,
+      "props": {
+        "label": "Latency",
+        "value": 18,
+        "unit": "ms",
+        "trend": "backup fiber ready",
+        "tone": "blue"
+      },
+      "data": {
+        "source": "live",
+        "topic": "network"
+      }
+    }
+  ]
+}

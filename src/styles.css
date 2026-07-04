@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 1180px;
+  background: #020617;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.styled-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 214, 200, 0.62) rgba(15, 23, 42, 0.75);
+}
+
+.styled-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.styled-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.72);
+  border-radius: 999px;
+}
+
+.styled-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 214, 200, 0.86), rgba(167, 139, 250, 0.78));
+  border: 2px solid rgba(15, 23, 42, 0.92);
+  border-radius: 999px;
+}
+
+.styled-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(94, 234, 212, 0.95), rgba(196, 181, 253, 0.92));
+}
+
+.field-control {
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.625rem 0.75rem;
+  color: white;
+  outline: none;
+}
+
+.field-control:focus {
+  border-color: #38d6c8;
+}
+
+.stage-grid {
+  background-image:
+    linear-gradient(rgba(56, 214, 200, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 214, 200, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.16), transparent 38%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.92));
+  background-size:
+    calc(100% / var(--grid-cols)) calc(100% / var(--grid-rows)),
+    calc(100% / var(--grid-cols)) calc(100% / var(--grid-rows)),
+    auto,
+    auto;
+}
+
+.stage-grid.preview {
+  background-image:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.16), transparent 38%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.92));
+  background-size: auto, auto;
+}
+
+.widget-frame {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035)),
+    rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(12px);
+  min-width: 0;
+  min-height: 0;
+}
+
+.widget-frame.selected {
+  box-shadow:
+    0 0 0 1px rgba(56, 214, 200, 0.4),
+    0 16px 34px rgba(15, 23, 42, 0.24);
+}
+
+.widget-frame.preview {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.gauge-widget {
+  gap: clamp(0.125rem, 4%, 0.5rem);
+}
+
+.gauge-arc {
+  height: clamp(2.25rem, 58%, 5rem);
+  max-height: calc(100% - 2.25rem);
+}
+
+.gauge-copy {
+  max-height: 2.25rem;
+}
+
+.gauge-widget .gauge-copy strong {
+  font-size: clamp(1rem, 12cqh, 1.5rem);
+}
+
+.video-placeholder {
+  background:
+    linear-gradient(120deg, rgba(45, 212, 191, 0.18), rgba(251, 113, 133, 0.14)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 16px);
+  animation: video-scan 3s linear infinite;
+}
+
+@keyframes video-scan {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 160px 0;
+  }
+}

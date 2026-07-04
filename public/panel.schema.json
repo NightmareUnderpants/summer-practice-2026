@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.codex/exhibition-panel-builder/panel.schema.json",
+  "title": "Exhibition Panel Configuration",
+  "type": "object",
+  "required": ["schemaVersion", "name", "theme", "grid", "dataSources", "widgets"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "theme": { "type": "string", "enum": ["nocturne", "gallery"] },
+    "grid": {
+      "type": "object",
+      "required": ["cols", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "cols": { "type": "integer", "minimum": 12, "maximum": 36 },
+        "rows": { "type": "integer", "minimum": 8, "maximum": 24 }
+      }
+    },
+    "dataSources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "url"],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
+          "type": { "type": "string", "enum": ["websocket"] },
+          "url": { "type": "string" },
+          "topics": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "widgets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "x", "y", "w", "h", "z", "props", "data"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "enum": ["text", "metric", "chart", "gauge", "status", "video", "chat"] },
+          "x": { "type": "integer", "minimum": 0 },
+          "y": { "type": "integer", "minimum": 0 },
+          "w": { "type": "integer", "minimum": 1 },
+          "h": { "type": "integer", "minimum": 1 },
+          "z": { "type": "integer", "minimum": 0 },
+          "props": { "type": "object", "additionalProperties": true },
+          "data": {
+            "type": "object",
+            "required": ["source", "topic"],
+            "additionalProperties": false,
+            "properties": {
+              "source": { "type": "string", "enum": ["live"] },
+              "topic": {
+                "type": "string",
+                "enum": ["visitors", "engagement", "temperature", "noise", "energy", "queue", "devices", "network"]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
